@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Ngân Giang Gym Coach - Công cụ tư vấn tập gym: tính TDEE, BMI, macro, 1RM, volume, lịch tập Nam/Nữ, theo dõi tiến độ." />
+<meta name="theme-color" content="#0f1115" />
+<title>Ngân Giang Gym Coach — Tư vấn tập gym cá nhân hóa</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%8B%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container nav">
+    <a href="#home" class="brand">
+      <span class="logo">🏋️</span>
+      <span><b>Ngân Giang</b> Gym Coach</span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#calculators">Chỉ số</a>
+      <a href="#schedules">Lịch tập</a>
+      <a href="#volume">Volume</a>
+      <a href="#exercises">Bài tập</a>
+      <a href="#nutrition">Dinh dưỡng</a>
+      <a href="#tracker">Theo dõi</a>
+      <a href="#tips">Mẹo</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">Bản miễn phí · Không cần đăng ký</span>
+      <h1>Tập <span class="accent">thông minh</span> hơn, <br />không chỉ tập <s>nhiều</s> hơn.</h1>
+      <p class="lead">Công cụ tính TDEE, macro, 1RM, volume tập luyện và lịch tập cá nhân hóa theo mục tiêu — giảm mỡ, tăng cơ, duy trì. Phân biệt rõ giáo án Nam / Nữ và 3 cấp độ từ người mới đến nâng cao.</p>
+      <div class="cta-row">
+        <a href="#calculators" class="btn btn-primary">Bắt đầu tính chỉ số</a>
+        <a href="#schedules" class="btn btn-ghost">Xem lịch tập</a>
+      </div>
+      <div class="stats">
+        <div><b id="stat-users">0</b><span>người dùng hôm nay</span></div>
+        <div><b>6+</b><span>công cụ tính</span></div>
+        <div><b>12</b><span>giáo án có sẵn</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-inner">
+        <h3>Điểm khác biệt</h3>
+        <ul class="checklist">
+          <li>Tính TDEE theo công thức Mifflin-St Jeor chính xác</li>
+          <li>Gợi ý macro theo mục tiêu (cut / bulk / maintain)</li>
+          <li>Volume khuyến nghị theo nhóm cơ (10-20 sets/tuần)</li>
+          <li>Lịch tập Nam tập trung tổng thể, Nữ nhấn mạnh lower body</li>
+          <li>Bài tập theo NHÓM CƠ — không phụ thuộc loại máy</li>
+          <li>Lưu tiến độ trên thiết bị, không cần tài khoản</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========== CALCULATORS =========== -->
+<section id="calculators" class="section">
+  <div class="container">
+    <h2 class="section-title">🧮 Bộ công cụ tính chỉ số</h2>
+    <p class="section-desc">Nhập thông tin một lần, nhiều công cụ sẽ tự dùng lại dữ liệu.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="tdee">TDEE / BMR</button>
+      <button class="tab" data-tab="bmi">BMI</button>
+      <button class="tab" data-tab="macro">Macro</button>
+      <button class="tab" data-tab="rm">1RM</button>
+      <button class="tab" data-tab="bodyfat">Body Fat</button>
+      <button class="tab" data-tab="water">Nước</button>
+    </div>
+
+    <!-- TDEE -->
+    <div class="tab-panel active" id="tab-tdee">
+      <div class="calc-grid">
+        <div class="card">
+          <h3>Thông tin cơ bản</h3>
+          <div class="form-grid">
+            <label>Giới tính
+              <select id="sex">
+                <option value="female" selected>Nữ</option>
+                <option value="male">Nam</option>
+              </select>
+            </label>
+            <label>Tuổi
+              <input type="number" id="age" min="10" max="90" value="25" />
+            </label>
+            <label>Chiều cao (cm)
+              <input type="number" id="height" min="120" max="230" value="170" />
+            </label>
+            <label>Cân nặng (kg)
+              <input type="number" id="weight" min="30" max="200" value="65" step="0.1" />
+            </label>
+            <label class="full">Mức độ vận động
+              <select id="activity">
+                <option value="1.2">Ít vận động (ngồi nhiều, không tập)</option>
+                <option value="1.375">Nhẹ (1-3 buổi/tuần)</option>
+                <option value="1.55" selected>Trung bình (3-5 buổi/tuần)</option>
+                <option value="1.725">Cao (6-7 buổi/tuần)</option>
+                <option value="1.9">Rất cao (lao động nặng + tập)</option>
+              </select>
+            </label>
+            <label class="full">Mục tiêu
+              <select id="goal">
+                <option value="cut">Giảm mỡ (-500 kcal)</option>
+                <option value="maintain" selected>Duy trì</option>
+                <option value="bulk">Tăng cơ (+300 kcal)</option>
+                <option value="aggressive_bulk">Bulk mạnh (+500 kcal)</option>
+              </select>
+            </label>
+          </div>
+          <button class="btn btn-primary" id="btn-tdee">Tính TDEE</button>
+        </div>
+
+        <div class="card result-card">
+          <h3>Kết quả</h3>
+          <div class="result-grid">
+            <div class="result-box"><span>BMR</span><b id="out-bmr">—</b><small>kcal cơ bản</small></div>
+            <div class="result-box"><span>TDEE</span><b id="out-tdee">—</b><small>kcal duy trì</small></div>
+            <div class="result-box primary"><span>Mục tiêu calo</span><b id="out-goal">—</b><small id="out-goal-note">—</small></div>
+          </div>
+          <div id="tdee-tip" class="tip hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BMI -->
+    <div class="tab-panel" id="tab-bmi">
+      <div class="calc-grid">
+        <div class="card">
+          <h3>BMI — Chỉ số khối cơ thể</h3>
+          <p class="muted">Dùng cân nặng và chiều cao bạn đã nhập.</p>
+          <button class="btn btn-primary" id="btn-bmi">Tính BMI</button>
+          <div class="bmi-scale" aria-hidden="true">
+            <div class="bmi-bar">
+              <span style="background:#4cc9f0">Gầy</span>
+              <span style="background:#06d6a0">Bình thường</span>
+              <span style="background:#ffd166">Thừa cân</span>
+              <span style="background:#ef476f">Béo phì</span>
+            </div>
+          </div>
+        </div>
+        <div class="card result-card">
+          <h3>Kết quả</h3>
+          <div class="result-box primary full"><span>BMI</span><b id="out-bmi">—</b><small id="out-bmi-cat">—</small></div>
+          <div class="result-box"><span>Cân nặng lý tưởng</span><b id="out-ideal">—</b><small>theo công thức Devine</small></div>
+          <div id="bmi-tip" class="tip hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MACRO -->
+    <div class="tab-panel" id="tab-macro">
+      <div class="calc-grid">
+        <div class="card">
+          <h3>Macro dinh dưỡng</h3>
+          <p class="muted">Phân bổ đạm / béo / tinh bột theo TDEE &amp; mục tiêu bạn chọn ở trên.</p>
+          <label>Protein (g/kg cân nặng)
+            <input type="range" id="protein-ratio" min="1.4" max="2.8" step="0.1" value="1.8" />
+            <span id="protein-val">1.8 g/kg</span>
+          </label>
+          <label>Fat (% calo)
+            <input type="range" id="fat-ratio" min="15" max="40" step="1" value="25" />
+            <span id="fat-val">25%</span>
+          </label>
+          <button class="btn btn-primary" id="btn-macro">Tính macro</button>
+        </div>
+        <div class="card result-card">
+          <h3>Kết quả (theo ngày)</h3>
+          <div class="result-grid">
+            <div class="result-box"><span>Protein</span><b id="out-protein">—</b><small>gram</small></div>
+            <div class="result-box"><span>Fat</span><b id="out-fat">—</b><small>gram</small></div>
+            <div class="result-box"><span>Carb</span><b id="out-carb">—</b><small>gram</small></div>
+          </div>
+          <div class="macro-bar">
+            <div id="mb-p"></div><div id="mb-f"></div><div id="mb-c"></div>
+          </div>
+          <div id="macro-tip" class="tip hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1RM -->
+    <div class="tab-panel" id="tab-rm">
+      <div class="calc-grid">
+        <div class="card">
+          <h3>Ước lượng 1RM (Epley)</h3>
+          <p class="muted">Nhập mức tạ và số rep tối đa bạn thực hiện được.</p>
+          <label>Mức tạ (kg)
+            <input type="number" id="rm-weight" min="1" step="0.5" value="60" />
+          </label>
+          <label>Số rep (1-10)
+            <input type="number" id="rm-reps" min="1" max="12" value="5" />
+          </label>
+          <button class="btn btn-primary" id="btn-rm">Tính 1RM</button>
+        </div>
+        <div class="card result-card">
+          <h3>Các mức làm việc khuyến nghị</h3>
+          <div class="result-box primary full"><span>Ước lượng 1RM</span><b id="out-1rm">—</b><small>kg</small></div>
+          <table class="rm-table">
+            <thead><tr><th>% 1RM</th><th>Rep</th><th>Mục tiêu</th><th>Tạ (kg)</th></tr></thead>
+            <tbody id="rm-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BODY FAT -->
+    <div class="tab-panel" id="tab-bodyfat">
+      <div class="calc-grid">
+        <div class="card">
+          <h3>Body Fat — Hải quân Mỹ (US Navy)</h3>
+          <p class="muted">Đo vòng (đơn vị cm) khi đứng thẳng, không hóp bụng.</p>
+          <div class="form-grid">
+            <label>Vòng cổ
+              <input type="number" id="bf-neck" min="20" max="80" step="0.1" value="38" />
+            </label>
+            <label>Vòng bụng (ngang rốn)
+              <input type="number" id="bf-waist" min="40" max="200" step="0.1" value="80" />
+            </label>
+            <label id="bf-hip-wrap">Vòng mông (dành cho nữ)
+              <input type="number" id="bf-hip" min="50" max="200" step="0.1" value="95" />
+            </label>
+          </div>
+          <button class="btn btn-primary" id="btn-bf">Tính % mỡ</button>
+        </div>
+        <div class="card result-card">
+          <h3>Kết quả</h3>
+          <div class="result-box primary full"><span>% mỡ cơ thể</span><b id="out-bf">—</b><small id="out-bf-cat">—</small></div>
+          <div class="result-box"><span>Khối nạc (LBM)</span><b id="out-lbm">—</b><small>kg</small></div>
+          <div class="result-box"><span>Khối mỡ</span><b id="out-fatmass">—</b><small>kg</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WATER -->
+    <div class="tab-panel" id="tab-water">
+      <div class="calc-grid">
+        <div class="card">
+          <h3>Nước uống mỗi ngày</h3>
+          <p class="muted">Ước lượng theo cân nặng + bù nước cho buổi tập.</p>
+          <label>Số giờ tập / ngày
+            <input type="number" id="w-hours" min="0" max="4" step="0.5" value="1" />
+          </label>
+          <label>Khí hậu
+            <select id="w-climate">
+              <option value="1">Bình thường</option>
+              <option value="1.1">Nóng ẩm (Việt Nam mùa hè)</option>
+              <option value="0.95">Lạnh</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" id="btn-water">Tính lượng nước</button>
+        </div>
+        <div class="card result-card">
+          <h3>Kết quả</h3>
+          <div class="result-box primary full"><span>Nước khuyến nghị</span><b id="out-water">—</b><small>lít / ngày</small></div>
+          <div class="result-box"><span>Chai 500ml</span><b id="out-bottle">—</b><small>chai</small></div>
+          <div class="tip">💡 Uống rải đều cả ngày, không chờ khát mới uống. Trước tập 500ml, trong tập 200ml mỗi 15 phút.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========== SCHEDULES =========== -->
+<section id="schedules" class="section alt">
+  <div class="container">
+    <h2 class="section-title">📅 Lịch tập theo giới tính &amp; cấp độ</h2>
+    <p class="section-desc">Giáo án được thiết kế theo <b>nhóm cơ</b>, bạn chọn bài tập tương ứng với máy có tại phòng gym của mình.</p>
+
+    <div class="filter-bar">
+      <div class="chip-group" id="sex-filter" data-name="sex">
+        <button class="chip active" data-val="female">👩 Nữ</button>
+        <button class="chip" data-val="male">👨 Nam</button>
+      </div>
+      <div class="chip-group" id="level-filter" data-name="level">
+        <button class="chip active" data-val="beginner">Mới bắt đầu</button>
+        <button class="chip" data-val="intermediate">Trung cấp</button>
+        <button class="chip" data-val="advanced">Nâng cao</button>
+      </div>
+      <div class="chip-group" id="goal-filter" data-name="pgoal">
+        <button class="chip active" data-val="muscle">Tăng cơ</button>
+        <button class="chip" data-val="fatloss">Giảm mỡ</button>
+        <button class="chip" data-val="strength">Tăng sức mạnh</button>
+      </div>
+    </div>
+
+    <div id="schedule-output" class="schedule-output"></div>
+  </div>
+</section>
+
+<!-- =========== VOLUME =========== -->
+<section id="volume" class="section">
+  <div class="container">
+    <h2 class="section-title">📊 Volume tập khuyến nghị theo nhóm cơ</h2>
+    <p class="section-desc">Số <b>working set</b> tối ưu mỗi tuần, phân theo cấp độ. Khi ngừng tăng tiến, tăng dần volume chứ không tăng mãi tạ.</p>
+
+    <div class="filter-bar">
+      <div class="chip-group" id="vol-level" data-name="vlevel">
+        <button class="chip active" data-val="beginner">Mới tập</button>
+        <button class="chip" data-val="intermediate">Trung cấp</button>
+        <button class="chip" data-val="advanced">Nâng cao</button>
+      </div>
+      <div class="chip-group" id="vol-days" data-name="vdays">
+        <button class="chip" data-val="3">3 buổi/tuần</button>
+        <button class="chip active" data-val="4">4 buổi/tuần</button>
+        <button class="chip" data-val="5">5 buổi/tuần</button>
+        <button class="chip" data-val="6">6 buổi/tuần</button>
+      </div>
+    </div>
+
+    <div class="volume-grid" id="volume-grid"></div>
+
+    <div class="card tip-card">
+      <h3>📌 Nguyên tắc progressive overload</h3>
+      <ol class="ordered">
+        <li><b>Thêm rep:</b> Giữ nguyên tạ, tăng 1-2 rep mỗi tuần đến khi chạm đỉnh range (vd: 8→12).</li>
+        <li><b>Thêm tạ:</b> Khi đạt đỉnh rep, tăng 2.5-5% tạ, quay về đáy range.</li>
+        <li><b>Thêm set:</b> Sau vài tuần không tiến, thêm 1-2 set/tuần cho nhóm cơ đó.</li>
+        <li><b>Deload:</b> Mỗi 4-8 tuần giảm 40-50% volume trong 1 tuần để hồi phục hệ thần kinh.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- =========== EXERCISES =========== -->
+<section id="exercises" class="section alt">
+  <div class="container">
+    <h2 class="section-title">💪 Thư viện bài tập theo nhóm cơ</h2>
+    <p class="section-desc">Bài tập được phân loại theo nhóm cơ và pattern chuyển động — bạn áp dụng với máy có sẵn (barbell, dumbbell, cable, máy isolation…).</p>
+    <div class="muscle-grid" id="muscle-grid"></div>
+  </div>
+</section>
+
+<!-- =========== NUTRITION =========== -->
+<section id="nutrition" class="section">
+  <div class="container">
+    <h2 class="section-title">🥗 Dinh dưỡng cho người tập</h2>
+    <div class="nutrition-grid">
+      <div class="card">
+        <h3>Nguồn đạm chất lượng</h3>
+        <ul class="food-list">
+          <li><b>Ức gà</b> <span>31g đạm / 100g</span></li>
+          <li><b>Thịt bò nạc</b> <span>26g / 100g</span></li>
+          <li><b>Cá hồi</b> <span>22g / 100g + omega-3</span></li>
+          <li><b>Trứng</b> <span>6g / quả</span></li>
+          <li><b>Tôm</b> <span>24g / 100g</span></li>
+          <li><b>Sữa chua Hy Lạp</b> <span>10g / 100g</span></li>
+          <li><b>Whey protein</b> <span>24g / scoop 30g</span></li>
+          <li><b>Đậu phụ, đậu nành</b> <span>8-18g / 100g</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Carb phức tốt</h3>
+        <ul class="food-list">
+          <li><b>Gạo lứt</b> <span>GI thấp, no lâu</span></li>
+          <li><b>Yến mạch</b> <span>chất xơ, beta-glucan</span></li>
+          <li><b>Khoai lang</b> <span>vitamin A, K</span></li>
+          <li><b>Bánh mì đen / nguyên cám</b> <span>trước tập</span></li>
+          <li><b>Chuối</b> <span>carb nhanh pre-workout</span></li>
+          <li><b>Đậu, hạt</b> <span>đạm + carb</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Chất béo lành mạnh</h3>
+        <ul class="food-list">
+          <li><b>Dầu olive, bơ</b> <span>chất béo đơn</span></li>
+          <li><b>Cá béo</b> <span>omega-3</span></li>
+          <li><b>Hạt óc chó, hạnh nhân</b> <span>30g/ngày</span></li>
+          <li><b>Lòng đỏ trứng</b> <span>1-3 quả/ngày ok</span></li>
+          <li><b>Dầu dừa, dầu cá</b> <span>hỗ trợ hormone</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Thời điểm ăn quan trọng</h3>
+        <ul class="checklist">
+          <li><b>Trước tập 60-90 phút:</b> carb + ít đạm, tránh chất béo cao.</li>
+          <li><b>Sau tập 30-60 phút:</b> đạm (20-40g) + carb nhanh để hồi phục glycogen.</li>
+          <li><b>Trước ngủ:</b> đạm chậm (casein / sữa chua) giúp phục hồi qua đêm.</li>
+          <li><b>Chia 4-6 bữa:</b> giữ insulin ổn định, đỡ đói khi cut.</li>
+          <li><b>Ăn đủ rau:</b> tối thiểu 400g/ngày cho vitamin, chất xơ.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Thực phẩm bổ sung (optional)</h3>
+        <ul class="food-list">
+          <li><b>Whey protein</b> <span>tiện lợi, không bắt buộc</span></li>
+          <li><b>Creatine monohydrate</b> <span>5g/ngày — hiệu quả nhất</span></li>
+          <li><b>Caffeine (pre-workout)</b> <span>3-6 mg/kg, 30' trước tập</span></li>
+          <li><b>Omega-3</b> <span>1-2g EPA+DHA/ngày</span></li>
+          <li><b>Vitamin D3</b> <span>nếu ít ra nắng</span></li>
+          <li><b>Magie, kẽm</b> <span>hỗ trợ giấc ngủ, hormone</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cần tránh / hạn chế</h3>
+        <ul class="warn-list">
+          <li>Đồ chiên rán nhiều dầu tái sử dụng</li>
+          <li>Nước ngọt có gas, trà sữa trân châu</li>
+          <li>Rượu bia — giảm tổng hợp protein cơ tới 24h</li>
+          <li>Ăn quá ít calo (&lt; BMR) khi giảm cân — mất cơ</li>
+          <li>Nhịn bữa sáng khi bulk — khó đủ calo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========== TRACKER =========== -->
+<section id="tracker" class="section alt">
+  <div class="container">
+    <h2 class="section-title">📈 Theo dõi tiến độ</h2>
+    <p class="section-desc">Dữ liệu lưu ngay trên trình duyệt của bạn (localStorage). Không upload, không cần đăng ký.</p>
+
+    <div class="tracker-grid">
+      <div class="card">
+        <h3>Cân nặng theo ngày</h3>
+        <div class="form-row">
+          <input type="date" id="wlog-date" />
+          <input type="number" id="wlog-weight" placeholder="Cân nặng (kg)" step="0.1" />
+          <button class="btn btn-primary" id="btn-log-weight">Lưu</button>
+        </div>
+        <canvas id="weight-chart" width="600" height="220"></canvas>
+        <div class="row-between">
+          <small id="weight-summary" class="muted">Chưa có dữ liệu</small>
+          <button class="btn-link" id="btn-clear-weight">Xóa dữ liệu</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Nhật ký tập (PR)</h3>
+        <div class="form-row">
+          <input type="text" id="plog-ex" placeholder="Tên bài (vd: Squat)" />
+          <input type="number" id="plog-w" placeholder="kg" step="0.5" />
+          <input type="number" id="plog-r" placeholder="rep" />
+          <button class="btn btn-primary" id="btn-log-pr">+</button>
+        </div>
+        <ul class="pr-list" id="pr-list"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Mục tiêu tuần</h3>
+        <div class="form-row">
+          <input type="text" id="goal-text" placeholder="VD: Tập 4 buổi, ăn đủ 150g đạm" />
+          <button class="btn btn-primary" id="btn-add-goal">+</button>
+        </div>
+        <ul class="goal-list" id="goal-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========== TIPS =========== -->
+<section id="tips" class="section">
+  <div class="container">
+    <h2 class="section-title">💡 Mẹo &amp; nguyên tắc vàng</h2>
+    <div class="tip-grid">
+      <div class="card">
+        <h3>🔥 Giảm mỡ hiệu quả</h3>
+        <ol class="ordered">
+          <li>Thâm hụt calo vừa phải 300-500 kcal, không nhịn đói.</li>
+          <li>Giữ đạm cao 1.8-2.2 g/kg để bảo toàn cơ.</li>
+          <li>Tập tạ &gt; cardio — cơ đốt calo khi nghỉ.</li>
+          <li>Thêm 7-10k bước đi bộ/ngày (NEAT).</li>
+          <li>Ngủ đủ 7-9h — thiếu ngủ tăng cortisol, giữ mỡ bụng.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>💪 Tăng cơ hiệu quả</h3>
+        <ol class="ordered">
+          <li>Ăn dư 200-400 kcal, không cần ăn quá tay.</li>
+          <li>Tập đủ 10-20 set/tuần/nhóm cơ chính.</li>
+          <li>Ép rep cuối tới failure hoặc 1-2 RIR.</li>
+          <li>Ngủ đủ — cơ phát triển lúc ngủ, không phải lúc tập.</li>
+          <li>Kiên trì 12 tuần/chu kỳ, đổi giáo án khi plateau.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>⚡ Kỹ thuật đúng</h3>
+        <ul class="checklist">
+          <li>Khởi động 5-10 phút + warm-up set nhẹ.</li>
+          <li>Thở: hít vào khi hạ tạ, thở ra khi đẩy/kéo.</li>
+          <li>Kiểm soát eccentric (hạ tạ) chậm 2-3s.</li>
+          <li>Full range of motion &gt; nửa rep nặng.</li>
+          <li>Nếu form hỏng khi rep cuối — dừng, không ép.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🩺 An toàn &amp; phòng chấn thương</h3>
+        <ul class="warn-list">
+          <li>Đau nhói khác mỏi cơ — dừng ngay.</li>
+          <li>Không compound nặng khi thiếu ngủ / chưa hồi phục.</li>
+          <li>Nhờ spotter khi bench / squat PR.</li>
+          <li>Đai lưng chỉ dùng khi &gt;80% 1RM, không dùng mọi set.</li>
+          <li>Giãn cơ sau tập 5-10 phút, foam roll khi có DOMS.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🧠 Tâm lý duy trì</h3>
+        <ol class="ordered">
+          <li>Mục tiêu SMART: cụ thể, đo được, 8-12 tuần/chu kỳ.</li>
+          <li>Chụp ảnh mỗi 2 tuần, cân mỗi sáng thứ 2.</li>
+          <li>Cheat meal có kế hoạch, đừng cảm thấy tội lỗi.</li>
+          <li>1 buổi bỏ lỡ không hỏng tất cả — quan trọng là tuần sau.</li>
+          <li>Tìm bạn tập hoặc cộng đồng để có trách nhiệm.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>❌ Sai lầm thường gặp</h3>
+        <ul class="warn-list">
+          <li>Đổi giáo án quá thường xuyên (&lt; 4 tuần).</li>
+          <li>Cân mỗi ngày rồi stress — hãy theo tuần.</li>
+          <li>So sánh mình với người khác trên mạng — nhiều người dùng chất.</li>
+          <li>Bỏ ngày chân vì "mệt" — mất cân đối cơ thể.</li>
+          <li>Tập đến 2 giờ sáng trong phòng tập — quality &gt; quantity.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="brand"><span class="logo">🏋️</span><span><b>Ngân Giang</b> Gym Coach</span></div>
+      <p class="muted">Công cụ tư vấn tập luyện cá nhân hóa. Nội dung mang tính tham khảo, không thay thế lời khuyên của chuyên gia y tế.</p>
+    </div>
+    <div>
+      <h4>Liên kết</h4>
+      <a href="#calculators">Chỉ số</a>
+      <a href="#schedules">Lịch tập</a>
+      <a href="#exercises">Bài tập</a>
+      <a href="#nutrition">Dinh dưỡng</a>
+    </div>
+    <div>
+      <h4>Tài nguyên</h4>
+      <a href="https://examine.com" target="_blank" rel="noopener">examine.com — khoa học bổ sung</a>
+      <a href="https://rpstrength.com" target="_blank" rel="noopener">RP Strength — volume landmarks</a>
+      <a href="https://exrx.net" target="_blank" rel="noopener">ExRx — thư viện bài tập</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <small>© <span id="yr"></span> Ngân Giang Gym Coach · Triển khai trên GitHub Pages · <span>gym.ngangiang.net</span></small>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/calculators.js"></script>
+<script src="js/workout.js"></script>
+<script src="js/tracker.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
